@@ -32,7 +32,7 @@ jobs:
     env:
       # Not newer than the Renovate that Mend runs, or --strict demands migrations Mend rejects.
       # renovate: datasource=npm depName=@suzuki-shunsuke/renovate-config-validator
-      VALIDATOR_VERSION: 44.227.4
+      VALIDATOR_VERSION: 44.263.5
     strategy:
       matrix:
         file: ${{ fromJson(needs.find_renovate_config_files.outputs.files) }}
@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: suzuki-shunsuke/github-action-renovate-config-validator@1e1604219a6b38ae9a10aff42a28a3656322c31a # v2.4.1
+      - uses: suzuki-shunsuke/github-action-renovate-config-validator@89087dfe3e0d7084e7332d1a91cf49e53eee0233 # v2.5.0
         name: Run Renovate configuration validator
         with:
           config_file_path: ${{ matrix.file }}
